@@ -27,3 +27,7 @@
 ## Caveats
 - Only 13 test images, and only 1 fake. Too few to be sure.
   Proper evaluation with a larger test set is planned for Week 3.
+
+  ## APP TESTS 
+  - group photo (3 real people): 3 faces found → Uncertain, Real, Real
+  - landscape: "No face found" (correct)
