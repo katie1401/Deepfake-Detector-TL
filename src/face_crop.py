@@ -58,7 +58,8 @@ if __name__ == "__main__":
     detector = create_detector()
 
     # Run on your photo + every extracted video frame
-    paths = ["data/samples/face1.jpg"] + sorted(glob.glob("data/frames/*.jpg"))
+    paths = ["data/samples/face1.jpg", "data/samples/fake1.jpg", "data/samples/selfie1.jpeg"] + \
+        sorted(glob.glob("data/frames/*.jpg"))
 
     total = 0
     for path in paths:
