@@ -18,7 +18,7 @@ def create_detector(min_confidence=0.5):
     return mp.tasks.vision.FaceDetector.create_from_options(options)
 
 
-def crop_faces(image_bgr, detector):
+def crop_faces(image_bgr, detector, verbose=True):
     """Find all faces in a BGR image. Return a list of 224x224 BGR face crops."""
     h, w = image_bgr.shape[:2]
 
@@ -47,8 +47,10 @@ def crop_faces(image_bgr, detector):
         face = cv2.resize(face, (FACE_SIZE, FACE_SIZE),
                           interpolation=cv2.INTER_AREA)
         crops.append(face)
-        print(f"face found: score {score:.2f}, box x={box.origin_x} y={box.origin_y} "
-              f"w={box.width} h={box.height}")
+
+        if verbose:
+            print(f"face found: score {score:.2f}, box x={box.origin_x} y={box.origin_y} "
+                  f"w={box.width} h={box.height}")
 
     return crops
 
