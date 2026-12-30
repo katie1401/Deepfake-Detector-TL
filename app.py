@@ -3,7 +3,7 @@ import numpy as np
 import streamlit as st
 
 from src.face_crop import create_detector, crop_faces
-from src.detector import load_model, predict
+from src.detector import load_model, predict, fake_probability
 
 
 @st.cache_resource
@@ -14,14 +14,6 @@ def get_face_detector():
 @st.cache_resource
 def get_deepfake_model():
     return load_model()
-
-
-def fake_probability(scores):
-    """Find the 'fake' probability, whatever the model calls that label."""
-    for label, p in scores.items():
-        if "fake" in label.lower():
-            return p
-    raise ValueError(f"No fake label found in {list(scores)}")
 
 
 def verdict(fake_p, low=0.4, high=0.6):

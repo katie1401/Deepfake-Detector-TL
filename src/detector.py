@@ -34,6 +34,14 @@ def predict(face_bgr, processor, model):
     return result
 
 
+def fake_probability(scores):
+    """Find the 'fake' probability, whatever the model calls that label."""
+    for label, p in scores.items():
+        if "fake" in label.lower():
+            return p
+    raise ValueError(f"No fake label found in {list(scores)}")
+
+
 if __name__ == "__main__":
     processor, model = load_model()
     print("Labels:", model.config.id2label)

@@ -31,3 +31,24 @@
   ## APP TESTS 
   - group photo (3 real people): 3 faces found → Uncertain, Real, Real
   - landscape: "No face found" (correct)
+
+  ## In-the-wild test set (data/test_wild) — never used for training
+- 26 real: selfies, real video frames, friends/family photos
+- 26 fake: ~10 from thispersondoesnotexist (StyleGAN), ~16 from a prompt-based
+  image generator (varied ethnicities and ages)
+
+  ## Baseline evaluation on in-the-wild test set (60 faces: 33 real, 27 fake)
+Reference: always-real = 55%, always-fake = 45%, random ≈ 50%
+
+| Model | Accuracy | Real passed | Fakes caught | Uncertain (40–60%) |
+|---|---|---|---|---|
+| dima806 | 53.3% | 21.2% (7/33) | 92.6% (25/27) | 2/60 |
+| prithivMLmods v2 | 26.7% | 39.4% (13/33) | 11.1% (3/27) | 5/60 |
+
+- dima806: calls almost everything fake; falsely accuses 79% of real faces at ~99% confidence.
+- prithivMLmods: worse than chance. Calls real phone photos fake and modern AI faces real.
+  Likely learned a clue (clean/sharp = real) that is reversed for modern generators.
+- Neither model is usable on real-world images → motivates fine-tuning.
+- Note: test fakes are mostly from a modern prompt-based generator, so training data
+  must include modern AI faces, not only StyleGAN.
+- Confusion matrices: results/confusion_dima806.png, results/confusion_prithivMLmods.png
