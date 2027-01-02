@@ -52,3 +52,16 @@ Reference: always-real = 55%, always-fake = 45%, random ≈ 50%
 - Note: test fakes are mostly from a modern prompt-based generator, so training data
   must include modern AI faces, not only StyleGAN.
 - Confusion matrices: results/confusion_dima806.png, results/confusion_prithivMLmods.png
+
+## My fine-tuned model: vit-deepfake-v1
+- Base: google/vit-base-patch16-224-in21k, fine-tuned 4 epochs on Colab T4 (~4 min)
+- Training data: 4,000 faces (cropped with my own crop_faces)
+  - Real: 1,500 FFHQ + 500 IMDB-WIKI
+  - Fake: 500 StyleGAN + 600 SD1.5 text2img + 450 SD inpainting + 450 InsightFace swaps
+- Augmentation: random crop, flip, colour jitter, JPEG compression (p=0.5), blur (p=0.3)
+- Validation (600 faces, same sources as training): 85.2% accuracy (best at epoch 3;
+  validation loss rose slightly at epoch 4 = early overfitting)
+- In-the-wild test (60 faces): 73.3% accuracy (~±11%), real passed 87.9%, fakes caught 55.6%
+- vs dima806 53.3%, prithivMLmods 26.7%, always-real baseline 55%
+- Weakness: misses ~44% of fakes, mostly with low fake scores → likely modern generators
+  not covered by training data (training fakes are StyleGAN / SD1.5)

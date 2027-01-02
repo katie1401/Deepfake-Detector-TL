@@ -12,6 +12,7 @@ THRESHOLD = 0.5
 MODEL_NAMES = [
     "dima806/deepfake_vs_real_image_detection",
     "prithivMLmods/Deep-Fake-Detector-v2-Model",
+    "data/models/vit-deepfake-v1"
 ]
 
 
@@ -123,7 +124,7 @@ if __name__ == "__main__":
         for path, true_label, fake_p in mistakes:
             print(f"  {path:<45} truth={true_label:<4}  fake_p={fake_p:.1%}")
 
-        short_name = name.split("/")[0]
+        short_name = name.replace("/", "_")
         out_path = f"{RESULTS_DIR}/confusion_{short_name}.png"
         save_confusion_matrix(counts, short_name, out_path)
         print(f"Saved {out_path}")
