@@ -1,5 +1,4 @@
 import os
-import sys
 import cv2
 import numpy as np
 
@@ -9,19 +8,24 @@ NUM_FRAMES = 10
 
 
 def sample_frames(video_path, num_frames):
-    # returna list of num_frames BGR frames spread evenly across the video.
+    """Return a list of num_frames BGR frames spread evenly across the video.
+    Returns an empty list if the video can't be read."""
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
-        print("Error opening video file:", video_path)
-        sys.exit()
+        print("Could not open", video_path)
+        return []
 
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     fps = cap.get(cv2.CAP_PROP_FPS)
-    print(
-        f"Total frames: {total}, FPS: {fps:.1f}, Duration: {total/fps:.1f} seconds")
+    if total <= 0:
+        print("Video has no readable frames:", video_path)
+        cap.release()
+        return []
+
+    duration = total / fps if fps else 0
+    print(f"Total frames: {total}, FPS: {fps:.1f}, duration: {duration:.1f} s")
 
     indices = np.linspace(0, total - 1, num_frames, dtype=int)
-    print(f"Frames to take: {indices}")
 
     frames = []
     for idx in indices:
@@ -29,14 +33,16 @@ def sample_frames(video_path, num_frames):
         ok, frame = cap.read()
         if ok:
             frames.append(frame)
+
     cap.release()
     return frames
 
 
-frames = sample_frames(VIDEO_PATH, NUM_FRAMES)
-print(f"Got {len(frames)} frames, each of shape: {frames[0].shape}")
+if __name__ == "__main__":
+    frames = sample_frames(VIDEO_PATH, NUM_FRAMES)
+    print(f"Got {len(frames)} frames")
 
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-for i, frame in enumerate(frames):
-    cv2.imwrite(f"{OUTPUT_DIR}/frame_{i:02d}.jpg", frame)
-print(f"Saved frames to {OUTPUT_DIR}/")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    for i, frame in enumerate(frames):
+        cv2.imwrite(f"{OUTPUT_DIR}/frame_{i:02d}.jpg", frame)
+    print(f"Saved frames to {OUTPUT_DIR}/")
