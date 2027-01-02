@@ -114,6 +114,10 @@ def sidebar():
             "newer AI generators. Treat results as a hint, not proof."
         )
         st.markdown(
+            "**Privacy**  \n"
+            "Uploads are processed in memory and are not stored."
+        )
+        st.markdown(
             "[My model on Hugging Face](https://huggingface.co/drishyabhandula/deepfake-detector-vit-v1)")
 
 

@@ -1,3 +1,4 @@
+import urllib.request
 import os
 import glob
 import cv2
@@ -9,7 +10,20 @@ MARGIN = 0.2          # 20% extra space around the face
 FACE_SIZE = 224       # final crop size for the model
 
 
+MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/face_detector/"
+             "blaze_face_short_range/float16/latest/blaze_face_short_range.tflite")
+
+
+def ensure_model():
+    """Download the face detector model if it isn't on this computer yet."""
+    if not os.path.exists(MODEL_PATH):
+        os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
+        print("Downloading face detector model...")
+        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
+
 def create_detector(min_confidence=0.5):
+    ensure_model()
     # Load mediapipe's face detector
     options = mp.tasks.vision.FaceDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=MODEL_PATH),
                                                   running_mode=mp.tasks.vision.RunningMode.IMAGE,
