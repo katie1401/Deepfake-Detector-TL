@@ -4,7 +4,7 @@ import torch
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModelForImageClassification
 
-MODEL_NAME = "prithivMLmods/Deep-Fake-Detector-v2-Model"
+MODEL_NAME = MODEL_NAME = "drishyabhandula/deepfake-detector-vit-v1"
 
 
 def load_model(model_name=MODEL_NAME):

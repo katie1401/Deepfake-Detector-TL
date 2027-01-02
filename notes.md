@@ -63,5 +63,10 @@ Reference: always-real = 55%, always-fake = 45%, random ≈ 50%
   validation loss rose slightly at epoch 4 = early overfitting)
 - In-the-wild test (60 faces): 73.3% accuracy (~±11%), real passed 87.9%, fakes caught 55.6%
 - vs dima806 53.3%, prithivMLmods 26.7%, always-real baseline 55%
-- Weakness: misses ~44% of fakes, mostly with low fake scores → likely modern generators
-  not covered by training data (training fakes are StyleGAN / SD1.5)
+- Weakness: - Missed fakes by source (full list): thispersondoesnotexist 5/~10 (StyleGAN2+),
+  prompt generator 7/~16. No clear difference between sources.
+  → misses about half of fakes from generators not in training (incl. newer StyleGAN
+    versions, which removed StyleGAN-1's artifacts). Training covered StyleGAN-1 and SD1.5.
+- Verified: two identical evaluation runs gave identical results (model loads deterministically).
+
+- Published: https://huggingface.co/drishyabhandula/deepfake-detector-vit-v1
